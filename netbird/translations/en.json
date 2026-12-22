@@ -1,0 +1,78 @@
+{
+  "title": "NetBird",
+  "settings": {
+    "refresh_interval": {
+      "label": "Refresh interval",
+      "description": "Seconds between NetBird status checks."
+    },
+    "show_ping": {
+      "label": "Show ping latency",
+      "description": "Ping every connected peer on each refresh and show the latency. Sends ICMP packets and may increase network and CPU usage."
+    },
+    "ping_count": {
+      "label": "Ping count",
+      "description": "Number of packets sent when pinging a peer from the panel."
+    },
+    "hide_disconnected": {
+      "label": "Hide disconnected peers",
+      "description": "Only list online peers in the panel."
+    },
+    "default_peer_action": {
+      "label": "Peer click action",
+      "description": "Action performed when a peer is clicked in the panel.",
+      "options": {
+        "copy_ip": "Copy IP",
+        "ssh": "SSH to host",
+        "ping": "Ping host"
+      }
+    },
+    "management_url": {
+      "label": "Management URL",
+      "description": "Override the Admin Console URL. Leave empty to auto-detect from NetBird status."
+    },
+    "compact_mode": {
+      "label": "Compact mode",
+      "description": "Show only the icon in the bar."
+    },
+    "show_ip": {
+      "label": "Show IP address",
+      "description": "Display the NetBird IP in the bar widget."
+    }
+  },
+  "actions": {
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "refresh": "Refresh",
+    "admin_console": "Admin Console",
+    "copy_ip": "Copy IP",
+    "copy_fqdn": "Copy FQDN",
+    "ssh": "SSH",
+    "ping": "Ping"
+  },
+  "widget": {
+    "tooltip_missing": "NetBird is not installed",
+    "tooltip_disconnected": "NetBird disconnected",
+    "tooltip_connected": "NetBird connected\n{ip}\n{connected}/{total} peers online"
+  },
+  "toast": {
+    "connected": "NetBird connected",
+    "disconnected": "NetBird disconnected",
+    "failed": "NetBird command failed",
+    "ip_copied": "Copied {text}",
+    "refresh_requested": "Refreshing NetBird status"
+  },
+  "panel": {
+    "not_installed": "NetBird is not installed or not on PATH.",
+    "not_connected": "Not connected",
+    "loading": "Loading…",
+    "busy": "Working…",
+    "no_peers": "No connected peers",
+    "peers": "{connected}/{total} peers",
+    "management": "Management",
+    "signal": "Signal",
+    "p2p": "P2P",
+    "relayed": "Relayed",
+    "timeout": "timeout",
+    "updated": "Updated {time}"
+  }
+}

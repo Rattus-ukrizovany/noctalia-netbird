@@ -1,0 +1,97 @@
+# NetBird VPN status, peers, and quick actions.
+
+id = "cleboost/netbird"
+name = "NetBird"
+version = "2.0.0"
+plugin_api = 24
+author = "Cleboost"
+license = "MIT"
+dependencies = ["netbird", "jq", "xdg-open"]
+tags = ["network", "vpn", "bar", "panel", "service"]
+icon = "network"
+description = "Show NetBird VPN status in the bar and manage connection and peers from a panel."
+
+[[setting]]
+key = "refresh_interval"
+type = "int"
+label_key = "settings.refresh_interval.label"
+description_key = "settings.refresh_interval.description"
+default = 5
+min = 2
+max = 120
+
+[[setting]]
+key = "show_ping"
+type = "bool"
+label_key = "settings.show_ping.label"
+description_key = "settings.show_ping.description"
+default = false
+
+[[setting]]
+key = "ping_count"
+type = "int"
+label_key = "settings.ping_count.label"
+description_key = "settings.ping_count.description"
+default = 5
+min = 1
+max = 50
+
+[[setting]]
+key = "hide_disconnected"
+type = "bool"
+label_key = "settings.hide_disconnected.label"
+description_key = "settings.hide_disconnected.description"
+default = false
+
+[[setting]]
+key = "default_peer_action"
+type = "select"
+label_key = "settings.default_peer_action.label"
+description_key = "settings.default_peer_action.description"
+default = "copy-ip"
+options = [
+  { value = "copy-ip", label_key = "settings.default_peer_action.options.copy_ip" },
+  { value = "ssh", label_key = "settings.default_peer_action.options.ssh" },
+  { value = "ping", label_key = "settings.default_peer_action.options.ping" },
+]
+
+[[setting]]
+key = "management_url"
+type = "string"
+label_key = "settings.management_url.label"
+description_key = "settings.management_url.description"
+default = ""
+advanced = true
+
+[[widget]]
+id = "status"
+entry = "widget.luau"
+
+  [[widget.setting]]
+  key = "compact_mode"
+  type = "bool"
+  label_key = "settings.compact_mode.label"
+  description_key = "settings.compact_mode.description"
+  default = false
+
+  [[widget.setting]]
+  key = "show_ip"
+  type = "bool"
+  label_key = "settings.show_ip.label"
+  description_key = "settings.show_ip.description"
+  default = true
+
+[[panel]]
+id = "network"
+entry = "panel.luau"
+width = 480
+height = 560
+placement = "floating"
+position = "center"
+open_near_click = true
+keyboard_focus = "exclusive"
+dismiss_on_outside_click = true
+
+[[service]]
+id = "service"
+entry = "service.luau"

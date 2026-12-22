@@ -1,0 +1,12 @@
+[[plugin]]
+id = "cleboost/netbird"
+name = "NetBird"
+version = "2.0.0"
+updated_at = 1797927333
+added_at = 1797927333
+author = "Cleboost"
+license = "MIT"
+icon = "network"
+description = "Show NetBird VPN status in the bar and manage connection and peers from a panel."
+plugin_api = 24
+tags = ["network", "vpn", "bar", "panel", "service"]
